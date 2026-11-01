@@ -245,6 +245,29 @@ export default function BannerConoceNeoFaro() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
+          <a
+            href="https://www.instagram.com/neofaro.ar/"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Seguinos en Instagram @neofaro.ar"
+            className="px-3.5 py-2 rounded-xl bg-gradient-to-tr from-amber-500/15 via-pink-500/15 to-purple-600/15 hover:from-amber-500/25 hover:via-pink-500/25 hover:to-purple-600/25 border border-pink-500/40 text-pink-300 hover:text-white font-semibold transition-all flex items-center gap-1.5 text-xs shadow-sm cursor-pointer"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="w-3.5 h-3.5 text-pink-400"
+            >
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+            </svg>
+            <span>@neofaro.ar</span>
+          </a>
           <BotonInstalarPWA />
           <Link
             href="/mi-comercio"

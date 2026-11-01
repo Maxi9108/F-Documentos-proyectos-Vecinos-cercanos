@@ -23,10 +23,33 @@ export default async function HomePage() {
           <div className="flex items-center justify-between gap-2">
             <NeoFaroLogo size="md" showSlogan={true} />
 
-            {/* Botones Móvil: Instalar, Compartir y Mi Comercio */}
+            {/* Botones Móvil: Instalar, Compartir, Instagram y Mi Comercio */}
             <div className="flex md:hidden items-center gap-1.5">
               <BotonInstalarPWA />
               <BotonCompartirApp />
+              <a
+                href="https://www.instagram.com/neofaro.ar/"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Seguinos en Instagram @neofaro.ar"
+                aria-label="Seguinos en Instagram @neofaro.ar"
+                className="p-1.5 bg-gradient-to-tr from-amber-500/20 via-pink-500/20 to-purple-600/20 hover:from-amber-500/30 hover:via-pink-500/30 hover:to-purple-600/30 border border-pink-500/40 text-pink-300 hover:text-white rounded-xl transition-all flex items-center justify-center shadow-sm cursor-pointer"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="w-3.5 h-3.5 text-pink-400"
+                >
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+              </a>
               <Link
                 href="/mi-comercio"
                 title="Mi Comercio (Ingresar a tu local o cargarlo)"
@@ -54,6 +77,29 @@ export default async function HomePage() {
             <div className="hidden md:flex items-center gap-2">
               <BotonInstalarPWA />
               <BotonCompartirApp />
+              <a
+                href="https://www.instagram.com/neofaro.ar/"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Seguinos en Instagram @neofaro.ar"
+                className="py-2 px-3 bg-gradient-to-tr from-amber-500/20 via-pink-500/20 to-purple-600/20 hover:from-amber-500/30 hover:via-pink-500/30 hover:to-purple-600/30 border border-pink-500/40 text-pink-300 hover:text-white font-semibold rounded-xl transition-all flex items-center gap-1.5 text-xs shadow-sm hover:shadow-pink-950/40 cursor-pointer"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="w-3.5 h-3.5 text-pink-400"
+                >
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+                <span>Instagram</span>
+              </a>
             </div>
           </div>
         </div>
@@ -75,6 +121,29 @@ export default async function HomePage() {
             Red comercial comunitaria con geolocalización satelital y promociones locales.
           </p>
           <div className="pt-2 flex items-center justify-center gap-4 text-[11px] flex-wrap">
+            <a
+              href="https://www.instagram.com/neofaro.ar/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-pink-400 hover:text-pink-300 font-semibold inline-flex items-center gap-1.5 transition-colors"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="w-3.5 h-3.5"
+              >
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+              </svg>
+              <span>@neofaro.ar</span>
+            </a>
+            <span className="text-zinc-700">•</span>
             <Link href="/terminos-y-condiciones" className="text-zinc-400 hover:text-cyan-400 transition-colors">
               Términos y Condiciones (Deslinde)
             </Link>

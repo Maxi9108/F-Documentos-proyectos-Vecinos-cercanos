@@ -105,11 +105,13 @@ import {
 } from 'lucide-react';
 import MapaSelectorWrapper from '@/components/MapaSelectorWrapper';
 import SelectorAlcanceTerritorial from '@/components/SelectorAlcanceTerritorial';
+import { subirImagenProducto } from '@/lib/subir-imagen';
 
 function normalizarUrlWeb(url?: string): string | undefined {
   if (!url) return undefined;
   const clean = url.trim();
   if (!clean) return undefined;
+  if (clean.startsWith('data:')) return clean;
   if (/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(clean)) return clean;
   return `https://${clean}`;
 }
@@ -227,6 +229,8 @@ export default function MiComercioPage() {
   const [prodAgotado, setProdAgotado] = useState(false);
   const [prodHoraVencimiento, setProdHoraVencimiento] = useState('');
   const [prodUnidadesLimitadas, setProdUnidadesLimitadas] = useState('');
+  const [prodImagenUrl, setProdImagenUrl] = useState('');
+  const [subiendoImagenProd, setSubiendoImagenProd] = useState(false);
 
   // Estados de Carga de Comprobante / Solicitud de Membresía
   const [categoriaAbonada, setCategoriaAbonada] = useState<NivelComercio>('gold');
@@ -943,6 +947,7 @@ export default function MiComercioPage() {
       setProdAgotado(Boolean(producto.agotado));
       setProdHoraVencimiento(producto.hora_vencimiento_oferta || '');
       setProdUnidadesLimitadas(producto.unidades_limitadas ? String(producto.unidades_limitadas) : '');
+      setProdImagenUrl(producto.imagen_url || '');
     } else {
       if (productos.length >= limiteProductos) {
         alert(`Has alcanzado el límite máximo de ${limiteProductos} productos para tu plan ${nivelActual.toUpperCase()}. Mejora tu plan a Premium o Gold para ampliar el catálogo.`);
@@ -960,8 +965,21 @@ export default function MiComercioPage() {
       setProdAgotado(false);
       setProdHoraVencimiento('');
       setProdUnidadesLimitadas('');
+      setProdImagenUrl('');
     }
     setModalProductoAbierto(true);
+  };
+
+  const handleSubirFotoModalProducto = async (file?: File | null) => {
+    if (!file) return;
+    setSubiendoImagenProd(true);
+    const res = await subirImagenProducto(file, 'catalogo');
+    setSubiendoImagenProd(false);
+    if (res.ok && res.url) {
+      setProdImagenUrl(res.url);
+    } else {
+      alert(res.error || 'No se pudo subir la imagen seleccionada.');
+    }
   };
 
   // Guardar producto en la lista local con validación de ofertas diarias (0/2/5) y semanales (0/5/10)
@@ -1014,6 +1032,7 @@ export default function MiComercioPage() {
                 precio: numPrecio,
                 descripcion: prodDescripcion.trim() || undefined,
                 categoria: prodCategoria.trim() || undefined,
+                imagen_url: normalizarUrlWeb(prodImagenUrl) || undefined,
                 es_oferta: prodEsOferta,
                 tipo_oferta: prodEsOferta ? prodTipoOferta : undefined,
                 precio_oferta: numOferta,
@@ -1035,6 +1054,7 @@ export default function MiComercioPage() {
         precio: numPrecio,
         descripcion: prodDescripcion.trim() || undefined,
         categoria: prodCategoria.trim() || undefined,
+        imagen_url: normalizarUrlWeb(prodImagenUrl) || undefined,
         es_oferta: prodEsOferta,
         tipo_oferta: prodEsOferta ? prodTipoOferta : undefined,
         precio_oferta: numOferta,
@@ -3835,7 +3855,16 @@ export default function MiComercioPage() {
                       key={prod.id}
                       className="p-4 rounded-2xl bg-zinc-900/80 border border-zinc-800 space-y-2.5 text-xs flex flex-col justify-between"
                     >
-                      <div>
+                      <div className="space-y-2">
+                        {prod.imagen_url && (
+                          <div className="w-full h-32 rounded-xl overflow-hidden bg-zinc-950 border border-zinc-800/80">
+                            <img
+                              src={prod.imagen_url}
+                              alt={prod.nombre}
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                        )}
                         <div className="flex items-start justify-between gap-2">
                           <h4 className="font-bold text-white text-sm line-clamp-1">{prod.nombre}</h4>
                           {prod.es_oferta && (
@@ -4408,6 +4437,63 @@ export default function MiComercioPage() {
                   onChange={(e) => setProdDescripcion(e.target.value)}
                   placeholder="Detalles sobre porción, ingredientes o características..."
                   className="w-full px-3.5 py-2 bg-zinc-900 border border-zinc-800 rounded-xl text-xs text-white focus:outline-none focus:border-cyan-500 resize-none"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider">
+                  Foto del Producto (Subir desde celular / PC)
+                </label>
+                <div className="flex items-center gap-2.5">
+                  <label className="flex-1 px-3.5 py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
+                    {subiendoImagenProd ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin text-cyan-400" />
+                        <span>Subiendo y generando link...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Upload className="w-4 h-4 text-cyan-400" />
+                        <span>Subir foto desde mi celular / PC</span>
+                      </>
+                    )}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      disabled={subiendoImagenProd}
+                      onChange={(e) => {
+                        const f = e.target.files?.[0];
+                        if (f) handleSubirFotoModalProducto(f);
+                        e.target.value = '';
+                      }}
+                      className="hidden"
+                    />
+                  </label>
+                  {prodImagenUrl && (
+                    <div className="relative w-11 h-11 rounded-xl overflow-hidden border border-zinc-700 shrink-0 bg-zinc-900">
+                      <img
+                        src={prodImagenUrl}
+                        alt="Vista previa"
+                        className="w-full h-full object-cover"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setProdImagenUrl('')}
+                        title="Quitar foto"
+                        className="absolute inset-0 bg-black/65 opacity-0 hover:opacity-100 flex items-center justify-center text-rose-400 transition-opacity cursor-pointer"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+                  )}
+                </div>
+                <input
+                  type="text"
+                  inputMode="url"
+                  value={prodImagenUrl}
+                  onChange={(e) => setProdImagenUrl(e.target.value)}
+                  placeholder="El URL se genera solo al subir, o pegá un link https://..."
+                  className="w-full px-3 py-1.5 bg-zinc-900 border border-zinc-800 rounded-xl text-[11px] text-zinc-300 focus:outline-none focus:border-cyan-500"
                 />
               </div>
 

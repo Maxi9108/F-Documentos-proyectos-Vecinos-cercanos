@@ -38,6 +38,8 @@ import {
   EyeOff,
   Search,
   Navigation,
+  Upload,
+  X,
 } from 'lucide-react';
 import { getCategorias } from '@/lib/categorias';
 import { registrarEvento } from '@/lib/analytics';
@@ -45,11 +47,13 @@ import SelectorHorariosAvanzados from '@/components/SelectorHorariosAvanzados';
 import InputWhatsAppConPais from '@/components/InputWhatsAppConPais';
 import { obtenerHorariosConfigPorDefecto } from '@/lib/horarios';
 import { hashPassword } from '@/lib/crypto';
+import { subirImagenProducto } from '@/lib/subir-imagen';
 
 export function normalizarUrlWeb(url?: string): string | undefined {
   if (!url) return undefined;
   const clean = url.trim();
   if (!clean) return undefined;
+  if (clean.startsWith('data:')) return clean;
   if (/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(clean)) return clean;
   return `https://${clean}`;
 }
@@ -364,6 +368,21 @@ export default function CargarComercioPage() {
         categoria: '',
       },
     ]);
+  };
+
+  const [subiendoImgIdx, setSubiendoImgIdx] = useState<number | null>(null);
+
+  const handleSubirImagenProducto = async (index: number, file?: File | null) => {
+    if (!file) return;
+    setSubiendoImgIdx(index);
+    setErrorMsg(null);
+    const res = await subirImagenProducto(file, 'catalogo');
+    setSubiendoImgIdx(null);
+    if (res.ok && res.url) {
+      actualizarProducto(index, 'imagen_url', res.url);
+    } else {
+      setErrorMsg(res.error || 'No se pudo subir la imagen seleccionada.');
+    }
   };
 
   // Alternar estado de oferta respetando los límites del nivel
@@ -1857,17 +1876,60 @@ export default function CargarComercioPage() {
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                          <label className="block text-[11px] text-zinc-400 mb-1">
-                            URL de Imagen Ilustrativa
+                        <div className="space-y-1.5">
+                          <label className="block text-[11px] text-zinc-400">
+                            Imagen del Producto (Subir foto o pegar URL)
                           </label>
+                          <div className="flex items-center gap-2">
+                            <label className="flex-1 px-3 py-2 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
+                              {subiendoImgIdx === index ? (
+                                <>
+                                  <Loader2 className="w-3.5 h-3.5 animate-spin text-cyan-400" />
+                                  <span>Subiendo foto...</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Upload className="w-3.5 h-3.5 text-cyan-400" />
+                                  <span>Subir desde celular / PC</span>
+                                </>
+                              )}
+                              <input
+                                type="file"
+                                accept="image/*"
+                                disabled={subiendoImgIdx === index}
+                                onChange={(e) => {
+                                  const f = e.target.files?.[0];
+                                  if (f) handleSubirImagenProducto(index, f);
+                                  e.target.value = '';
+                                }}
+                                className="hidden"
+                              />
+                            </label>
+                            {prod.imagen_url && (
+                              <div className="relative w-9 h-9 rounded-lg overflow-hidden border border-zinc-700 shrink-0 bg-zinc-900">
+                                <img
+                                  src={prod.imagen_url}
+                                  alt="Vista previa"
+                                  className="w-full h-full object-cover"
+                                />
+                                <button
+                                  type="button"
+                                  onClick={() => actualizarProducto(index, 'imagen_url', '')}
+                                  title="Quitar foto"
+                                  className="absolute inset-0 bg-black/60 opacity-0 hover:opacity-100 flex items-center justify-center text-rose-400 transition-opacity cursor-pointer"
+                                >
+                                  <X className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
+                            )}
+                          </div>
                           <input
                             type="text"
                             inputMode="url"
                             value={prod.imagen_url || ''}
                             onChange={(e) => actualizarProducto(index, 'imagen_url', e.target.value)}
-                            placeholder="https://..."
-                            className="w-full px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-lg text-xs text-white"
+                            placeholder="O pegá un link https://... (se genera solo al subir)"
+                            className="w-full px-3 py-1.5 bg-zinc-900 border border-zinc-800 rounded-lg text-[11px] text-zinc-300"
                           />
                         </div>
 
