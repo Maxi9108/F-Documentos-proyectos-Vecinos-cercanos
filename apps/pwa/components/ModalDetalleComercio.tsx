@@ -132,8 +132,7 @@ export default function ModalDetalleComercio({
   const distanciaFormateada = distanciaKm !== null ? formatearDistancia(distanciaKm) : null;
   const tiempoEstimado = distanciaKm !== null ? estimarTiempo(distanciaKm) : null;
   
-  const cleanPhone = comercio.telefono ? comercio.telefono.replace(/[^0-9+]/g, '') : '';
-  const cleanWhatsapp = comercio.whatsapp ? comercio.whatsapp.replace(/[^0-9+]/g, '') : cleanPhone;
+  const cleanWhatsapp = comercio.whatsapp ? comercio.whatsapp.replace(/[^0-9+]/g, '') : '';
 
   // Enlace directo a WhatsApp con mensaje para el comercio
   const whatsappGeneralUrl = construirEnlaceWhatsApp(
@@ -708,17 +707,6 @@ export default function ModalDetalleComercio({
             )}
 
             <div className="flex items-center gap-2">
-              {comercio.telefono && (
-                <a
-                  href={`tel:${cleanPhone}`}
-                  onClick={() => registrarEvento('clic_llamada', comercio.id, comercio.nombre)}
-                  className="flex-1 py-2 px-3 bg-zinc-800/90 hover:bg-zinc-700 text-zinc-200 font-medium text-xs rounded-xl transition-colors flex items-center justify-center gap-1.5 no-underline"
-                >
-                  <Phone className="w-3.5 h-3.5 text-zinc-400" />
-                  Llamar ({cleanPhone})
-                </a>
-              )}
-
               <button
                 type="button"
                 onClick={() => {
@@ -1279,18 +1267,8 @@ export default function ModalDetalleComercio({
                   </div>
                 )}
 
-                <div className="flex flex-col sm:flex-row gap-2 pt-1">
-                  {comercio.telefono && (
-                    <a
-                      href={`tel:${cleanPhone}`}
-                      className="flex-1 py-3 px-4 bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-zinc-200 font-bold text-xs rounded-xl flex items-center justify-center gap-2 no-underline transition-colors"
-                    >
-                      <Phone className="w-4 h-4 text-zinc-400" />
-                      Llamar ({cleanPhone})
-                    </a>
-                  )}
-
-                  {cleanWhatsapp && Boolean(whatsappGeneralUrl) && (
+                {cleanWhatsapp && Boolean(whatsappGeneralUrl) && (
+                  <div className="flex flex-col sm:flex-row gap-2 pt-1">
                     <a
                       href={whatsappGeneralUrl}
                       target="_blank"
@@ -1301,8 +1279,8 @@ export default function ModalDetalleComercio({
                       <MessageSquare className="w-4 h-4" />
                       WhatsApp
                     </a>
-                  )}
-                </div>
+                  </div>
+                )}
               </div>
             )}
           </div>

@@ -142,8 +142,6 @@ export default function PaletaOfertas({
           {ofertasFiltradas.map(({ producto, comercio }) => {
             const cleanWhatsapp = comercio.whatsapp
               ? comercio.whatsapp.replace(/[^0-9+]/g, '')
-              : comercio.telefono
-              ? comercio.telefono.replace(/[^0-9+]/g, '')
               : '';
 
             const precioTxt = producto.precio_oferta

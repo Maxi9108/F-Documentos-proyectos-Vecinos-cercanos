@@ -51,8 +51,7 @@ export default function TarjetaComercio({
   onOpenDetalle,
   onReportar,
 }: TarjetaComercioProps) {
-  const cleanPhone = comercio.telefono ? comercio.telefono.replace(/[^0-9+]/g, '') : '';
-  const cleanWhatsapp = comercio.whatsapp ? comercio.whatsapp.replace(/[^0-9+]/g, '') : cleanPhone;
+  const cleanWhatsapp = comercio.whatsapp ? comercio.whatsapp.replace(/[^0-9+]/g, '') : '';
   const nivel: NivelComercio = comercio.nivel || 'standar';
 
   const { esFavorito, toggleFavorito, ubicacionReferencia } = useUser();
@@ -460,18 +459,6 @@ export default function TarjetaComercio({
               </span>
             </div>
           )}
-
-          {comercio.telefono && (
-            <p className="flex items-center gap-2">
-              <Phone className="w-4 h-4 text-zinc-500 shrink-0" />
-              <a
-                href={`tel:${cleanPhone}`}
-                className="hover:underline hover:text-cyan-400 text-zinc-400"
-              >
-                {comercio.telefono}
-              </a>
-            </p>
-          )}
         </div>
       </div>
 
@@ -493,7 +480,7 @@ export default function TarjetaComercio({
             : 'Ver Detalles del Comercio'}
         </button>
 
-        {/* Botones secundarios: Ubicar en mapa / WhatsApp / Tel */}
+        {/* Botones secundarios: Ubicar en mapa / WhatsApp */}
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -521,17 +508,6 @@ export default function TarjetaComercio({
               className="p-2 sm:p-2 min-w-[38px] min-h-[38px] rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white transition-all flex items-center justify-center cursor-pointer no-underline shadow-md shadow-emerald-950/50"
             >
               <MessageSquare className="w-4 h-4" />
-            </a>
-          )}
-
-          {comercio.telefono && (
-            <a
-              href={`tel:${cleanPhone}`}
-              onClick={() => registrarEvento('clic_llamada', comercio.id, comercio.nombre)}
-              title="Llamar al local"
-              className="p-2 sm:p-2 min-w-[38px] min-h-[38px] rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white transition-all flex items-center justify-center no-underline border border-zinc-700/60"
-            >
-              <Phone className="w-4 h-4" />
             </a>
           )}
         </div>

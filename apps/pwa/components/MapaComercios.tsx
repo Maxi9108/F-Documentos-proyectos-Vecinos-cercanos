@@ -1081,12 +1081,6 @@ export default function MapaComercios({
                       <MapPin className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
                       <span>{comercio.direccion}</span>
                     </p>
-                    {comercio.telefono && (
-                      <p className="flex items-center gap-1.5">
-                        <Phone className="w-3.5 h-3.5 text-zinc-500 shrink-0" />
-                        <span>{comercio.telefono}</span>
-                      </p>
-                    )}
                   </div>
 
                   {/* Acciones */}
@@ -1103,7 +1097,7 @@ export default function MapaComercios({
                     )}
 
                     <div className="flex items-center justify-between gap-1.5">
-                      {Boolean(comercio.whatsapp && construirEnlaceWhatsApp(comercio.whatsapp)) ? (
+                      {Boolean(comercio.whatsapp && construirEnlaceWhatsApp(comercio.whatsapp)) && (
                         <a
                           href={construirEnlaceWhatsApp(comercio.whatsapp, `¡Hola ${comercio.nombre}! Te contacto desde la app NeoFaro.`)}
                           target="_blank"
@@ -1114,15 +1108,7 @@ export default function MapaComercios({
                           <Bike className="w-3 h-3" />
                           Pedir
                         </a>
-                      ) : comercio.telefono ? (
-                        <a
-                          href={`tel:${comercio.telefono}`}
-                          className="flex-1 text-center py-1.5 px-2 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium text-xs rounded-lg transition-colors flex items-center justify-center gap-1.5 no-underline"
-                        >
-                          <Phone className="w-3 h-3" />
-                          Llamar
-                        </a>
-                      ) : null}
+                      )}
 
                       <a
                         href={`https://www.google.com/maps/dir/?api=1&destination=${comercio.latitud},${comercio.longitud}`}

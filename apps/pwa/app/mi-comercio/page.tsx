@@ -399,7 +399,7 @@ export default function MiComercioPage() {
     setLongitud(typeof comercio.longitud === 'number' && !isNaN(comercio.longitud) ? comercio.longitud : -58.4);
     setTelefono(comercio.telefono || '');
     setEmail(comercio.email || comercio.email_comercio || '');
-    setWhatsapp(comercio.whatsapp || comercio.telefono || '');
+    setWhatsapp(comercio.whatsapp || '');
     setDescripcion(comercio.descripcion || '');
     setSitioWeb(comercio.sitio_web || '');
     setInstagram(comercio.instagram || '');
@@ -1337,7 +1337,7 @@ export default function MiComercioPage() {
       tiktok: tiktok.trim() || undefined,
       facebook: facebook.trim() || undefined,
       otros_links: normalizarUrlWeb(otrosLinks),
-      whatsapp: whatsapp.trim() || telefono.trim(),
+      whatsapp: whatsapp.trim() || undefined,
       descripcion: descripcion.trim(),
       horario: horarioResumen,
       horarios_config: horariosConfig,
@@ -3291,7 +3291,7 @@ export default function MiComercioPage() {
                   <div className="pt-3 border-t border-zinc-800/80 grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
                       <label className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1">
-                        Teléfono de Contacto * <span className="text-[10px] text-cyan-400 font-bold lowercase">(obligatorio)</span>
+                        Teléfono de Contacto * <span className="text-[10px] text-cyan-400 font-bold lowercase">(obligatorio • solo admins)</span>
                       </label>
                       <input
                         type="tel"
@@ -3301,6 +3301,9 @@ export default function MiComercioPage() {
                         placeholder="+54 11 4000-0000"
                         className="w-full px-3.5 py-2.5 bg-zinc-900 border border-zinc-800 rounded-xl text-xs text-white focus:outline-none focus:border-cyan-500"
                       />
+                      <p className="text-[10px] text-zinc-500 mt-1">
+                        Visible solo para los administradores en caso de necesitar comunicarse.
+                      </p>
                     </div>
 
                     <div>
@@ -3321,7 +3324,7 @@ export default function MiComercioPage() {
                       <InputWhatsAppConPais
                         value={whatsapp}
                         onChange={setWhatsapp}
-                        label="WhatsApp Comercial"
+                        label="WhatsApp Comercial (Opcional)"
                         placeholder="Ej: 9 11 5000-0000"
                       />
                     </div>

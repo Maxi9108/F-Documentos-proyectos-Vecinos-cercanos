@@ -624,7 +624,7 @@ export default function CargarComercioPage() {
       direccion: direccionFinal,
       localidad: localidad.trim() || undefined,
       telefono: telefono.trim(),
-      whatsapp: whatsapp.trim() || telefono.trim(),
+      whatsapp: whatsapp.trim() || undefined,
       descripcion: descripcion.trim(),
       horario: resumenHorarios,
       horarios_config: horariosConfig,
@@ -1246,7 +1246,7 @@ export default function CargarComercioPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
-                    Teléfono fijo o celular * <span className="text-[10px] text-indigo-400 font-bold uppercase">(Obligatorio)</span>
+                    Teléfono de contacto * <span className="text-[10px] text-indigo-400 font-bold uppercase">(Obligatorio • Solo Administradores)</span>
                   </label>
                   <div className="relative">
                     <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
@@ -1259,13 +1259,16 @@ export default function CargarComercioPage() {
                       className="w-full pl-10 pr-3.5 py-2.5 bg-zinc-950 border border-zinc-800 rounded-xl text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500"
                     />
                   </div>
+                  <p className="text-[11px] text-zinc-500 mt-1">
+                    Privado: lo verán únicamente los administradores en caso de necesitar comunicarse con el comercio.
+                  </p>
                 </div>
 
                 <div className="sm:col-span-1">
                   <InputWhatsAppConPais
                     value={whatsapp}
                     onChange={setWhatsapp}
-                    label="WhatsApp para pedidos o consultas"
+                    label="WhatsApp para clientes (Opcional)"
                     placeholder="Ej: 9 11 5000-0000"
                   />
                 </div>
