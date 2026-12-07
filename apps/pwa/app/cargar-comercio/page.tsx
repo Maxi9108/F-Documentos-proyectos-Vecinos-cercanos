@@ -48,6 +48,17 @@ import InputWhatsAppConPais from '@/components/InputWhatsAppConPais';
 import { obtenerHorariosConfigPorDefecto } from '@/lib/horarios';
 import { hashPassword } from '@/lib/crypto';
 import { subirImagenProducto } from '@/lib/subir-imagen';
+import { construirEnlaceWhatsApp, abrirWhatsAppDirecto } from '@/lib/codigos-pais';
+
+const SOPORTE_CARGA_EMAIL = 'lic.maxisanchez@gmail.com';
+const SOPORTE_CARGA_WHATSAPP = '+54 9 11 6144-0296';
+const SOPORTE_CARGA_WHATSAPP_URL = construirEnlaceWhatsApp(
+  SOPORTE_CARGA_WHATSAPP,
+  '¡Hola! Tengo un inconveniente al cargar mi comercio en NeoFaro y necesito ayuda.'
+);
+const SOPORTE_CARGA_MAILTO_URL = `mailto:${SOPORTE_CARGA_EMAIL}?subject=${encodeURIComponent(
+  'Inconveniente al cargar mi comercio en NeoFaro'
+)}`;
 
 export function normalizarUrlWeb(url?: string): string | undefined {
   if (!url) return undefined;
@@ -725,6 +736,43 @@ export default function CargarComercioPage() {
           </p>
         </div>
 
+        {/* Cartel de Ayuda: ¿Inconvenientes al cargar tu comercio? */}
+        <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-amber-950/40 via-zinc-900/95 to-emerald-950/30 border border-amber-500/35 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <div className="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-center shrink-0 text-amber-400">
+              <AlertCircle className="w-5 h-5" />
+            </div>
+            <div className="space-y-0.5">
+              <h2 className="text-sm font-bold text-white">
+                ¿Inconvenientes al cargar tu comercio?
+              </h2>
+              <p className="text-xs text-zinc-300 leading-relaxed">
+                Si tenés algún problema durante la carga o necesitás asistencia, escribinos directo por mail o WhatsApp y te ayudamos a publicarlo.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <a
+              href={SOPORTE_CARGA_MAILTO_URL}
+              className="flex-1 sm:flex-initial py-2 px-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-cyan-500/40 text-cyan-300 hover:text-cyan-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors no-underline"
+            >
+              <Mail className="w-3.5 h-3.5 text-cyan-400" />
+              <span>{SOPORTE_CARGA_EMAIL}</span>
+            </a>
+            <a
+              href={SOPORTE_CARGA_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => abrirWhatsAppDirecto(e, SOPORTE_CARGA_WHATSAPP_URL)}
+              className="flex-1 sm:flex-initial py-2 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors shadow-md shadow-emerald-950/50 no-underline"
+            >
+              <MessageSquare className="w-3.5 h-3.5" />
+              <span>WhatsApp 11 6144-0296</span>
+            </a>
+          </div>
+        </div>
+
         {/* Modal de Éxito al guardar */}
         {exito ? (
           <div className="p-8 rounded-3xl bg-zinc-900 border border-amber-500/40 text-center space-y-4 shadow-2xl animate-in zoom-in-95 duration-200">
@@ -795,8 +843,30 @@ export default function CargarComercioPage() {
         ) : (
           <form onSubmit={handleSubmit} className="space-y-6">
             {errorMsg && (
-              <div className="p-4 rounded-2xl bg-rose-950/40 border border-rose-800 text-rose-300 text-xs">
-                {errorMsg}
+              <div className="p-4 rounded-2xl bg-rose-950/40 border border-rose-800 text-rose-200 text-xs space-y-2.5">
+                <div className="flex items-start gap-2">
+                  <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                  <span>{errorMsg}</span>
+                </div>
+                <div className="pt-2 border-t border-rose-800/50 flex flex-wrap items-center gap-2 text-[11px] text-rose-200/90">
+                  <span>¿Seguís con inconvenientes al cargar tu comercio?</span>
+                  <a
+                    href={SOPORTE_CARGA_MAILTO_URL}
+                    className="underline font-semibold text-cyan-300 hover:text-cyan-200"
+                  >
+                    Enviar mail ({SOPORTE_CARGA_EMAIL})
+                  </a>
+                  <span className="text-rose-500">•</span>
+                  <a
+                    href={SOPORTE_CARGA_WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => abrirWhatsAppDirecto(e, SOPORTE_CARGA_WHATSAPP_URL)}
+                    className="underline font-semibold text-emerald-300 hover:text-emerald-200"
+                  >
+                    Escribir por WhatsApp (11 6144-0296)
+                  </a>
+                </div>
               </div>
             )}
 
@@ -2034,8 +2104,37 @@ export default function CargarComercioPage() {
               )}
             </div>
 
+            {/* Recordatorio de asistencia al pie del formulario */}
+            <div className="p-4 rounded-2xl bg-zinc-900/90 border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+              <div className="flex items-center gap-2.5 text-zinc-300">
+                <AlertCircle className="w-4 h-4 text-amber-400 shrink-0" />
+                <span>
+                  <strong className="text-white">¿Inconvenientes al cargar tu comercio?</strong> Comunicate con soporte para ayudarte.
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <a
+                  href={SOPORTE_CARGA_MAILTO_URL}
+                  className="py-1.5 px-3 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-cyan-500/30 text-cyan-300 font-semibold inline-flex items-center gap-1.5 transition-colors no-underline"
+                >
+                  <Mail className="w-3.5 h-3.5 text-cyan-400" />
+                  <span>{SOPORTE_CARGA_EMAIL}</span>
+                </a>
+                <a
+                  href={SOPORTE_CARGA_WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => abrirWhatsAppDirecto(e, SOPORTE_CARGA_WHATSAPP_URL)}
+                  className="py-1.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold inline-flex items-center gap-1.5 transition-colors no-underline"
+                >
+                  <MessageSquare className="w-3.5 h-3.5" />
+                  <span>WhatsApp 11 6144-0296</span>
+                </a>
+              </div>
+            </div>
+
             {/* Botón de Envío */}
-            <div className="pt-4 flex items-center justify-end gap-3">
+            <div className="pt-2 flex items-center justify-end gap-3">
               <Link
                 href="/"
                 className="py-3 px-5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white font-semibold text-xs transition-colors"
